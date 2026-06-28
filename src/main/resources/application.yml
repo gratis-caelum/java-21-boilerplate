@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: boilerplate
+
+  # 1. Enable Virtual Threads (Core performance optimization in modern Java)
+  threads:
+    virtual:
+      enabled: true
+
+  # 2. Database Connection Settings (Docker DB address configured previously)
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/boilerplatedb
+    username: localuser
+    password: localpassword
+
+  # 3. JPA & Hibernate Configurations
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically update schema when entities change (For development only)
+    show-sql: true     # Print executed SQL queries to the console
+    properties:
+      hibernate:
+        format_sql: true # Pretty-print and format the SQL output for better readability

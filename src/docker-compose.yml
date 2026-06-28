@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: boilderplate-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: localuser
+      POSTGRES_PASSWORD: localpassword
+      POSTGRES_DB: boilderplatedb
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
